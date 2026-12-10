@@ -1,0 +1,45 @@
+#@title Double-click to view answers for training with two features
+
+# Does the model with two features produce better results than one using a
+# single feature?
+# -----------------------------------------------------------------------------
+answer = '''
+To answer this question for your specific training runs, compare the RMSE for
+each model. For example, if the RMSE for the model trained with one feature was
+3.7457 and the RMSE for the model with two features is 3.4787, that means that
+on average the model with two features makes predictions that are about $0.27
+closer to the observed fare.
+
+'''
+print(answer)
+
+# Does it make a difference if you use TRIP_SECONDS instead of TRIP_MINUTES?
+# -----------------------------------------------------------------------------
+answer = '''
+When training a model with more than one feature, it is important that all
+numeric values are roughly on the same scale. In this case, TRIP_SECONDS and
+TRIP_MILES do not meet this criteria. The mean value for TRIP_MILES is 8.3 and
+the mean for TRIP_SECONDS is 1,320; that is two orders of magnitude difference.
+In contrast, the mean for TRIP_MINUTES is 22, which is more similar to the scale
+of TRIP_MILES (8.3) than TRIP_SECONDS (1,320). Of course, this is not the
+only way to scale values before training, but you will learn about that in
+another module.
+'''
+print(answer)
+
+# How well do you think the model comes to the ground truth fare calculation for
+# Chicago taxi trips?
+# -----------------------------------------------------------------------------
+answer = '''
+In reality, Chicago taxi cabs use a documented formula to determine cab fares.
+For a single passenger paying cash, the fare is calculated like this:
+
+FARE = 2.25 * TRIP_MILES + 0.12 * TRIP_MINUTES + 3.25
+
+Typically with machine learning problems you would not know the 'correct'
+formula, but in this case you can use this knowledge to evaluate your model.
+Take a look at your model output (the weights and bias) and determine how
+well it matches the ground truth fare calculation. You should find that the
+model is roughly close to this formula.
+'''
+print(answer)
